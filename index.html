@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz día de la amistad, mi Dani 💖</title>
+
+<style>
+body{
+    margin:0;
+    font-family: 'Courier New', monospace;
+    background: linear-gradient(135deg, #ff9ecf, #ffcce6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    padding:20px;
+}
+
+button{
+    padding:15px 25px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    background:#ff4da6;
+    color:white;
+    cursor:pointer;
+}
+
+.card{
+    display:none;
+    background:white;
+    width:90%;
+    max-width:420px;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    position:relative;
+}
+
+h1{
+    color:#ff4da6;
+    font-size:20px;
+}
+
+#mensaje{
+    font-size:15px;
+    line-height:1.6;
+    white-space:pre-wrap;
+    border-right:2px solid #ff4da6;
+    animation: blink 0.8s infinite;
+    min-height:200px;
+}
+
+@keyframes blink{
+    50%{border-color:transparent;}
+}
+
+.gif{
+    width:140px;
+    margin:10px 0;
+}
+
+.speech{
+    position:absolute;
+    top:-10px;
+    right:-10px;
+    background:#ff4da6;
+    color:white;
+    padding:8px 12px;
+    border-radius:15px;
+    font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div id="inicio">
+        <button id="boton">Haz clic aquí Danira 💗</button>
+    </div>
+
+    <div class="card" id="carta">
+        <div class="speech">¡Espero te guste! 💕</div>
+        <h1>Feliz día de la amistad, mi Dani 💖</h1>
+
+        <img class="gif" src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif">
+
+        <p id="mensaje"></p>
+
+        <audio id="musica" loop controls>
+            <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mp3">
+        </audio>
+    </div>
+
+</div>
+
+<script>
+
+const texto = `No quería que pasara el día sin recordarte lo mucho que valoro nuestra amistad. Sobrevivimos a la secundaria y ahora estamos por iniciar la universidad, entre dramas intensos, risas exageradas y momentos súper tiernos, construimos algo que es para siempre.
+
+Te extraño mucho, pero me encanta ver cómo cada una está cumpliendo sus metas. Eres la mejor "mejor amiga" que el colegio me pudo dejar y aunque ya no nos veamos todos los días como en el colegio, mi cariño por ti no cambia. ¡Te quiero mucho y estoy muy orgullosa de todo lo que estás logrando!`;
+
+let i = 0;
+
+function escribir(){
+    if(i < texto.length){
+        document.getElementById("mensaje").textContent += texto.charAt(i);
+        i++;
+        setTimeout(escribir, 35);
+    }
+}
+
+document.getElementById("boton").addEventListener("click", function(){
+    document.getElementById("inicio").style.display="none";
+    document.getElementById("carta").style.display="block";
+    escribir();
+});
+
+</script>
+
+</body>
+</html>
